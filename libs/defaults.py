@@ -62,6 +62,7 @@ DEFAULT_DIGEST_DAILY_FETCH_DAYS = 5
 DEFAULT_DIGEST_SMOKE_SUITE_MATCH = "smoke"
 DEFAULT_DATA_DIR = "/var/lib/ceph-test-dashboard"
 DEFAULT_DIGEST_SQLITE_PATH = "mail-state.sqlite"
+DEFAULT_DIGEST_ARCHIVE_RETENTION_DAYS = 30
 
 # st.Page url_path for Jobs (from pages/dashboard/jobs.py); must match app.py.
 DASHBOARD_JOBS_PAGE_PATH = "jobs"

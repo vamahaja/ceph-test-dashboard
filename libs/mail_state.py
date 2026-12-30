@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 
@@ -144,6 +144,37 @@ class MailState:
                 ),
             )
             conn.commit()
+        finally:
+            conn.close()
+
+    @classmethod
+    def purge_sent_mail_archive(
+        cls,
+        path: str | Path,
+        retention_days: int,
+        *,
+        now: datetime | None = None,
+    ) -> int:
+        """Drop ``sent_mail`` rows older than ``retention_days`` (UTC). Dedup tables unchanged."""
+        days = int(retention_days)
+        if days <= 0:
+            return 0
+        db_path = Path(path)
+        if not db_path.is_file():
+            return 0
+        ref = now or datetime.now(timezone.utc)
+        if ref.tzinfo is None:
+            ref = ref.replace(tzinfo=timezone.utc)
+        cutoff = (ref - timedelta(days=days)).isoformat()
+        conn = sqlite3.connect(db_path)
+        try:
+            cls._ensure_schema(conn)
+            cur = conn.execute(
+                "DELETE FROM sent_mail WHERE sent_at < ?",
+                (cutoff,),
+            )
+            conn.commit()
+            return int(cur.rowcount)
         finally:
             conn.close()
 

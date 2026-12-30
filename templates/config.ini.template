@@ -36,6 +36,8 @@ smoke_suite_match = smoke
 # smoke_suites =
 # Mail dedup DB (relative paths live under [storage] data_dir)
 sqlite_path = mail-state.sqlite
+# sent_mail UI archive retention (days); 0 = keep all; default 30 (~1 month)
+archive_retention_days = 30
 # Dashboard origin for job deep links in digest emails (no trailing slash)
 dashboard_base_url = http://localhost:8501
 # Or set env CEPH_TEST_DASHBOARD_BASE_URL (overrides ini when ini is empty)

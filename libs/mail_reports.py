@@ -334,6 +334,19 @@ def send_deliveries(
     return sent
 
 
+def _purge_sent_mail_archive(cfg: dict) -> None:
+    days = int(cfg.get("archive_retention_days", 0) or 0)
+    if days <= 0:
+        return
+    removed = MailState.purge_sent_mail_archive(cfg["sqlite_path"], days)
+    if removed:
+        _LOG.info(
+            "Purged %s sent_mail archive row(s) older than %s days",
+            removed,
+            days,
+        )
+
+
 def run_report(
     report_id: str,
     cfg: dict,
@@ -346,6 +359,7 @@ def run_report(
     sent = send_deliveries(report, cfg, deliveries, state, force=force)
     if not force:
         state.save(cfg["sqlite_path"])
+    _purge_sent_mail_archive(cfg)
     _LOG.info("Report %s complete: %s message(s) sent", report.id, sent)
     return sent
 
@@ -450,6 +464,7 @@ def start_mail_scheduler() -> None:
         )
         scheduler.start()
         _scheduler = scheduler
+        _purge_sent_mail_archive(cfg)
         _LOG.info(
             "Mail scheduler started for %s report(s): %s",
             len(reports),

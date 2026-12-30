@@ -41,4 +41,5 @@ data:
     daily_fetch_days = 5
     smoke_suite_match = smoke
     sqlite_path = mail-state.sqlite
+    archive_retention_days = 30
     dashboard_base_url = https://${DASHBOARD_ROUTE_HOST}

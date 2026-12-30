@@ -106,7 +106,9 @@ under that directory.
 
 The database is created on first successful send. APScheduler in the dashboard process
 updates dedup tables after each send; the CLI uses the same file when run manually.
-There is no automatic purge of `sent_mail` yet—plan volume size accordingly.
+`sent_mail` rows older than `[digest] archive_retention_days` (default **30**, ~one month) are
+purged after each report run and when the in-process mail scheduler starts.
+Set **0** to keep all archive rows. Dedup tables are not purged.
 
 Archive pages (**Weekly digest** / **Daily digest**) query `sent_mail` only; they do
 not drive scheduling.

@@ -4,6 +4,7 @@ from pathlib import Path
 
 from libs.defaults import (
     DEFAULT_DIGEST_DAILY_FETCH_DAYS,
+    DEFAULT_DIGEST_ARCHIVE_RETENTION_DAYS,
     DEFAULT_DIGEST_DAILY_LOOKBACK_DAYS,
     DEFAULT_DIGEST_ENABLED,
     DEFAULT_DIGEST_FROM_ADDR,
@@ -300,4 +301,12 @@ def get_digest_config() -> dict:
             )
         ),
         "dashboard_base_url": resolve_dashboard_base_url(section),
+        "archive_retention_days": max(
+            0,
+            _as_int(
+                section.get(
+                    "archive_retention_days", DEFAULT_DIGEST_ARCHIVE_RETENTION_DAYS
+                )
+            ),
+        ),
     }
